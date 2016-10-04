@@ -1,5 +1,5 @@
 
-Authorization framework provides the flexibility to authorize user/groups.
+Authorization framework provides the flexibility to authorize user/groups.This framework builds on top of ADFS.
 
 Nearly every application deals with data and resources that need to be protected. Implementing secure authentication and authorization is therefore an essential requirement in most cases.
 While historically the solution to that problem has been either Windows authentication or username/password, this might not hold true anymore. In the distributed and mobile application landscape, passwords have become an anti-pattern, and single sign-on, security token services and federation are the prevalent technologies to achieve a seamless security experience for your users.
