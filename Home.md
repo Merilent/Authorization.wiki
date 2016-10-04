@@ -41,8 +41,8 @@ To add Authorization Framework to project, add the below libraries:
 
 1. Merilent.Authorization.dll
 2. Entity Framework
-3. Merilent.Logger
-4. System.IdentityModel.Tokens.Jwt
+3. Merilent.Logger.dll
+4. System.IdentityModel.Tokens.Jwt.dll
 
 * **Configuring Authorization Framework Application**
 
@@ -203,8 +203,8 @@ To add Authorization Framework to the newly created project, add the following l
 
 1.	Merilent.Authorization.dll
 2.	Entity Framework
-3.	Merilent.Logger
-4.	System.IdentityModel.Tokens.Jwt
+3.	Merilent.Logger.dll
+4.	System.IdentityModel.Tokens.Jwt.dll
 
 * Create a API service:
 	In Visual Studio 2015, create a standard MVC API and select no authentication.
@@ -335,8 +335,8 @@ To add Authorization Framework to the newly created project, add the following l
 
         1. Merilent.Authorization.dll
     	2. Entity Framework
-    	3. Merilent.Logger
-    	4. System.IdentityModel.Tokens.Jwt
+    	3. Merilent.Logger.dll
+    	4. System.IdentityModel.Tokens.Jwt.dll
 
 * **Create a WCF service:**
 
