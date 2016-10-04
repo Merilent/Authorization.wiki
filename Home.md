@@ -333,7 +333,7 @@ This walkthrough will help to integrate Authorization Framework in WCF service a
 
 To add Authorization Framework to the newly created project, add the following libraries:
 
-   	1. Merilent.Authorization.dll
+        1. Merilent.Authorization.dll
     	2. Entity Framework
     	3. Merilent.Logger
     	4. System.IdentityModel.Tokens.Jwt
