@@ -22,7 +22,7 @@ In the first part we will create a simple MVC application and add authentication
 
  **Create a web application**
 
- In Visual Studio 2015, create a standard MVC application and set it's authentication to 
+ In Visual Studio 2015, create a standard MVC application and set its authentication to 
  “Work and School Accounts”.
 
  ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image044.png)
