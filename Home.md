@@ -208,7 +208,7 @@ To add the Authorization Framework to the newly created project, add the followi
 3.	Merilent.Logger.dll
 4.	System.IdentityModel.Tokens.Jwt.dll
 
-* Create a API service: *
+* Create a API service: 
 
   In Visual Studio 2015, create a standard MVC API and select “No Authentication”.
 
