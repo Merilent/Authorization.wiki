@@ -470,13 +470,13 @@ Now let’s go through the Application roles configuration.
  
 * Table tblRole:
 
-In this, configure all the Roles for the Application or service configured in tblApplication.
+  In this, configure all the Roles for the Application or service configured in tblApplication.
   
-    ![Create Roletable](https://github.com/Merilent/Authorization/blob/master/docs/image066.png)
+   ![Create Roletable](https://github.com/Merilent/Authorization/blob/master/docs/image066.png)
 
 * Table tblPermission:
 
-In this, configure all the Roles for user or user Group of the corresponding Application.
+  In this, configure all the Roles for user or user Group of the corresponding Application.
   
   ![Create Permissiontable](https://github.com/Merilent/Authorization/blob/master/docs/image067.png)
 
