@@ -1,43 +1,44 @@
 
-Authorization framework provides the flexibility to authorize user/groups. This framework builds on top of ADFS.
+Authorization framework provides the flexibility to authorize user/group. This framework is built on top of ADFS.
 
 Nearly every application deals with data and resources that need to be protected. Implementing secure authentication and authorization is therefore an essential requirement in most cases.
-While historically the solution to that problem has been either Windows authentication or username/password, this might not hold true anymore. In the distributed and mobile application landscape, passwords have become an anti-pattern, and single sign-on, security token services and federation are the prevalent technologies to achieve a seamless security experience for your users.
+
+While historically the solution to that problem has either been Windows authentication or username/password, this might not hold true anymore. In the distributed and mobile application landscape, passwords have become an anti-pattern, and single sign-on, security token services and federation are the prevalent technologies to achieve a seamless security experience for users.
 
 Authorization Framework supports WebAPI and WCF authorization.
 
-### 1. APP and API in same Project
+### 1. APP and API in the same Project
 
-This walkthrough will help to integrate Authorization Framework in application.
-The walkthrough is split in 2 parts:
+This walkthrough will help in integrating Authorization Framework into your application.
+It has been split into 2 parts:
 
 * 	Authentication.
-* 	Make API calls from the application.
+* 	Making API calls from the application.
 
 **Part 1 - Authentication**
  
 
-In the first part we will create a simple MVC application and add authentication via ADFS to it. Later, we will have a closer look on authorization and integration of Authorization Framework.
+In the first part we will create a simple MVC application and add authentication via ADFS to it. Later, we will have a closer look on authorization and integration of the Authorization Framework.
 
-* Create the web application
-In Visual Studio 2015, create a standard MVC application and set authentication to 
-“Work and   School Accounts”.
+* Create a web application
+In Visual Studio 2015, create a standard MVC application and set it's authentication to 
+“Work and School Accounts”.
 
  ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image044.png)
 
-* Select On-Premises and add metadata URL for ON-Premises Authority
- e.g. metadata URL: https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
+* Select “On-Premises” from the first dropdown, and enter the metadata URL for “On-Premises Authority”.
+ e.g. of a metadata URL: https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
  
 
  ![Add metadata url](https://github.com/Merilent/Authorization/blob/master/docs/image045.png)
 
-  You can switch the project now to SSL using the properties window:
+  You can now switch the project to SSL using the properties window,
  
  ![SSL](https://github.com/Merilent/Authorization/blob/master/docs/image046.png)
 
 * **Adding Authorization Framework**
 
-To add Authorization Framework to project, add the below libraries:
+To add Authorization Framework to the newly created project, add the following libraries:
 
 1. Merilent.Authorization.dll
 2. Entity Framework
@@ -46,7 +47,7 @@ To add Authorization Framework to project, add the below libraries:
 
 * **Configuring Authorization Framework Application**
 
-Authorization Framework needs some information of ADFS and Application, this can be simply supplied using web.config
+Authorization Framework needs some information about ADFS and the application, this can be simply supplied using web.config
  
 ``` c# 
 <connectionStrings>
@@ -64,7 +65,7 @@ Authorization Framework needs some information of ADFS and Application, this can
 
 Authorization Framework is configured in the startup class. Here we provide information about the clients, users, scopes, the signing certificate and some other configuration options.
 
-Go to App_Start folder and select Startup.Auth.cs and add the below code for saving user token in session
+Go to App_Start folder and select Startup.Auth.cs and add the below code for saving user token in the session
 
 ```c#
 using Microsoft.Owin.Security;
@@ -110,7 +111,7 @@ namespace ClaimeAwareAPP_API
 
 **Adding Global configuration:**
 
-Adding Application role to user context:
+Add Application role to user context,
 
 ```c#
 using Merilent.Authorization;
@@ -140,12 +141,13 @@ HttpContext.Current.User = Thread.CurrentPrincipal;
  
 * **Role Authorization:**
 
-Now that we have authentication and some claims, we can start adding simple authorization rules.
-MVC has a built-in attribute called [Authorize] to require authenticated users, you could also use this attribute to annotate role membership requirements. We don’t recommend this approach.
+Now that we have added authentication and some claims, we can start adding simple authorization rules.
 
-However, if you do choose to use [Authorize(Roles = "Admin")] be aware that sites can be thrown into an infinite redirection loop when the current user is authenticated, but does not belong to one of the roles or users you pass into the Authorize attribute.
+MVC has a built-in attribute called [Authorize] that requires authenticated users, you could also use this attribute to annotate role membership requirements. We don’t recommend this approach.
 
-This undesirable outcome occurs because the Authorize attribute will set the action’s result to 401 unauthorized when the user is authenticated, but not in one of the roles. That 401 result triggers a redirect to authenticate with ADFS server, which authenticates and then redirects the user back, and then the redirect loop begins.
+However, if you do choose to use [Authorize (Roles = "Admin")] be aware that sites can be thrown into an infinite redirection loop when the current user is authenticated but does not belong to one of the roles or users you pass into the Authorize attribute. 
+
+This undesirable outcome occurs because the Authorize attribute will set the action’s result to 401 unauthorized when the user is authenticated but does not belong to one of the roles. That 401 result triggers a redirect to authenticate with ADFS server, which authenticates and then redirects the user back, and then the redirect loop begins. 
 
 This behavior can be overcome by overriding the Authorize attribute’s method as follows, and then use the customized authorization attribute instead of what comes with MVC.
 
@@ -164,17 +166,17 @@ public class TestController : ApiController
    }
  }
 ```
-Follow the above steps to include authentication and authorization in your application having API and web as single application.
+Follow the above steps to include authentication and authorization in your application having API and web as a single application.
 
-* **Part 2 Make API calls from the application:**
+* **Part 2 Making API calls from the application:**
 
 In the second part, we’ll see how you can call a protected API from the angular or ajax call application.
 
-As Web app using angular or ajax to call API and both API and Web app are in same project, JWT token created for authenticated user exist in session.
+As Web app uses angular or ajax to call API, and since both API and Web app are in same project, JWT token created for authenticated user exist in the session.
 
 * **Calling the API**
 
-Now that we have an JWT token of authenticated, we can include the call to the API:
+Now that we have a JWT token, we can include call to the API,
 
 ```c#
 
@@ -192,14 +194,14 @@ Now that we have an JWT token of authenticated, we can include the call to the A
        })
 ```
  
-If user is not authenticated will redirect to authentication or if not authorized will give unauthorized message.
+If user is not authenticated, he will be redirected to authentication or if he is not authorized an authorization error message will be displayed.
 
 
 ### 2. Web APP to API call
 
-This walkthrough will help to integrate Authorization Framework in MVC application.
+This walkthrough will help in integrating Authorization Framework in the MVC application.
 
-To add Authorization Framework to the newly created project, add the following libraries:
+To add the Authorization Framework to the newly created project, add the following libraries:
 
 1.	Merilent.Authorization.dll
 2.	Entity Framework
@@ -207,7 +209,7 @@ To add Authorization Framework to the newly created project, add the following l
 4.	System.IdentityModel.Tokens.Jwt.dll
 
 * Create a API service:
-	In Visual Studio 2015, create a standard MVC API and select no authentication.
+	In Visual Studio 2015, create a standard MVC API and select “No Authentication”.
 
    ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image052.png)
 
@@ -216,7 +218,7 @@ To add Authorization Framework to the newly created project, add the following l
 
 * **API service:**
 
-  Decorate your API Controller with Auhtorize Framework Authorize attirbute i.e. [AuhtorizeUser(Roles ="Admin")]
+  In your API Controller, you can use the Authorize attribute of the Authorization Framework as [AuthorizeUser(Roles="Admin")]
 
 ```c#
 using Merilent.Authorization;
@@ -242,9 +244,9 @@ using System.Web.Http;
 
 * **Configuring Authorization Framework Application**
 
-Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of Application:
+Authorization Framework needs some information about ADFS and the Application, this can be supplied simply using web.config of Application.
 
-On API
+On the API,
 ```c#
 <connectionStrings>
   <add name="ConnectionName" connectionString="DataBaseName"providerName="System.Data.SqlClient"/>
@@ -257,7 +259,7 @@ On API
 </appSettings>
 
 ```
-On Client 
+On the Client side,
 
 ```c#
  <connectionStrings>
@@ -269,11 +271,11 @@ On Client
   <add key="ida:APIName" value="ApiName" />
 </appSetting
 ```
-ApiName configuration on Client is used to get Secret configured in Database. So, the generated token is only be used by the Api configured on client this makes sure that other api cannot use the generated token.
+APIName configuration on the Client side is used to get a Secret key configured in the Database due to which the generated token can only be used by the API configured on the client end. This makes sure that other APIs cannot use the generated token.
  
 * **Adding Global configuration:**
 
-Add global Message Handlers for Validation of JWT token on API.
+Add global Message Handlers for Validation of JWT token on the API.
  
 ```c#
 using Merilent.Authorization;
@@ -292,7 +294,7 @@ using System.Configuration;
     }
 ```
 
-* **Make API Call:  Now call API service from Client.**
+* **Make API Call:  Now call the API service from the Client API**
  ```c#
 using Merilent.Authorization;
 using System;
@@ -327,9 +329,9 @@ using System.Web.Http;
       }
     }
  ```
-### 3. Wcf Client to Wcf Service
+### 3. WCF Client to WCF Service
 
-This walkthrough will help to integrate Authorization Framework in WCF service application.
+This walkthrough will help in integrating Authorization Framework in the WCF service application.
 
 To add Authorization Framework to the newly created project, add the following libraries:
 
@@ -348,7 +350,7 @@ To add Authorization Framework to the newly created project, add the following l
 
 * **Configuring Authorization Framework Application**
 
-Authorization Framework needs some information about ADFS and Application, this can be simply supplied using web.config of WCF service and WCF client:
+Authorization Framework needs some information about ADFS and the Application, this can be simply supplied using web.config of the WCF service and WCF client.
 
 **WCF Service:**
 
@@ -398,7 +400,7 @@ Authorization Framework needs some information about ADFS and Application, this 
       </behaviorExtensions>
     </extensions>
 ```
-**Authorize user on WCF service:**
+**Authorizing user on WCF service:**
 
 ```c#
 using System.Security.Permissions;
@@ -425,7 +427,7 @@ public class Service : IService
 }
 ```
 
-* **Make WCF service Call from WCF client:**
+* **Making WCF service Call from WCF client:**
 
 ```c#
 
@@ -445,39 +447,39 @@ public class Service : IService
 
 ### Roles Configuration
 
-Now let’s go through Application roles configuration
+Now let’s go through the Application roles configuration.
 
 * Table tblApplication:
 
- In this configure your application and service using Authorization framework.
+ In this, configure the application and the service using Authorization framework.
   
  ![Create Applicaitontable](https://github.com/Merilent/Authorization/blob/master/docs/image063.png)
  
 * Table tblGroup:
 
- In this configure the AD group for assigning Roles.
+ In this, configure the AD group for assigning Roles.
 
    ![Create Grouptable](https://github.com/Merilent/Authorization/blob/master/docs/image064.png) 
 
 * Table tblUser:
 
-  In this configure the AD user for assigning Roles.
+  In this, configure the AD user for assigning Roles.
   
    ![Create Usertable](https://github.com/Merilent/Authorization/blob/master/docs/image065.png)
  
 * Table tblRole:
 
-  In this configure the all Roles for Application or service configured in tblApplication.
+In this, configure all the Roles for the Application or service configured in tblApplication.
   
     ![Create Roletable](https://github.com/Merilent/Authorization/blob/master/docs/image066.png)
 
 * Table tblPermission:
 
- In this configure the all Roles for user or user Group for corresponding Application.
+In this, configure all the Roles for user or user Group of the corresponding Application.
   
   ![Create Permissiontable](https://github.com/Merilent/Authorization/blob/master/docs/image067.png)
 
-**Relation of all Tables:**
+**Relationship between all the Tables:**
  
   ![Create RelationDiagram](https://github.com/Merilent/Authorization/blob/master/docs/image068.png)
 
