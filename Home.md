@@ -27,20 +27,20 @@ In the first part we will create a simple MVC application and add authentication
 
  ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image044.png)
 
-* Select “On-Premises” from the first dropdown and enter the metadata URL for “On-Premises Authority”.
+Select “On-Premises” from the first dropdown and enter the metadata URL for “On-Premises Authority”.
 
-  e.g. of a metadata URL:https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
+e.g. of a metadata URL:https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
  
 
  ![Add metadata url](https://github.com/Merilent/Authorization/blob/master/docs/image045.png)
 
-  You can now switch the project to SSL using the properties window,
+You can now switch the project to SSL using the properties window,
  
  ![SSL](https://github.com/Merilent/Authorization/blob/master/docs/image046.png)
 
 **Adding Authorization Framework**
 
- To add Authorization Framework to the newly created project, add the following libraries:
+To add Authorization Framework to the newly created project, add the following libraries:
 
 1. Merilent.Authorization.dll
 2. Entity Framework
@@ -169,7 +169,7 @@ public class TestController : ApiController
 
 Follow the above steps to include authentication and authorization in your application having API and web as a single application.
 
- **Part 2 Making API calls from the application:**
+**Part 2 Making API calls from the application:**
 
 In the second part, we’ll see how you can call a protected API from the angular or ajax call application.
 
@@ -209,9 +209,9 @@ To add the Authorization Framework to the newly created project, add the followi
 3.	Merilent.Logger.dll
 4.	System.IdentityModel.Tokens.Jwt.dll
 
- **Create a API service:** 
+**Create a API service:** 
 
-  In Visual Studio 2015, create a standard MVC API and select “No Authentication”.
+In Visual Studio 2015, create a standard MVC API and select “No Authentication”.
 
    ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image052.png)
 
@@ -296,7 +296,10 @@ using System.Configuration;
     }
 ```
 
-**Make API Call:  Now call the API service from the Client API**
+**Make API Call:**  
+
+Call the API service from the Client API
+
  ```c#
 using Merilent.Authorization;
 using System;
@@ -344,7 +347,7 @@ To add Authorization Framework to the newly created project, add the following l
 
 **Create a WCF service:**
 
-   In Visual Studio 2015, create a standard WCF service application.
+In Visual Studio 2015, create a standard WCF service application.
 
  ![Create WCF service](https://github.com/Merilent/Authorization/blob/master/docs/image069.png)
  
@@ -451,31 +454,31 @@ public class Service : IService
 
 Now let’s go through the Application roles configuration.
 
-* Table tblApplication:
+**Table tblApplication:**
 
  In this, configure the application and the service using Authorization framework.
   
  ![Create Applicaitontable](https://github.com/Merilent/Authorization/blob/master/docs/image063.png)
  
-* Table tblGroup:
+**Table tblGroup:**
 
  In this, configure the AD group for assigning Roles.
 
    ![Create Grouptable](https://github.com/Merilent/Authorization/blob/master/docs/image064.png) 
 
-* Table tblUser:
+**Table tblUser:**
 
   In this, configure the AD user for assigning Roles.
   
    ![Create Usertable](https://github.com/Merilent/Authorization/blob/master/docs/image065.png)
  
-* Table tblRole:
+**Table tblRole:**
 
   In this, configure all the Roles for the Application or service configured in tblApplication.
   
    ![Create Roletable](https://github.com/Merilent/Authorization/blob/master/docs/image066.png)
 
-* Table tblPermission:
+**Table tblPermission:**
 
   In this, configure all the Roles for user or user Group of the corresponding Application.
   
