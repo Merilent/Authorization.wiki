@@ -27,7 +27,7 @@ In Visual Studio 2015, create a standard MVC application and set it's authentica
  ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image044.png)
 
 * Select “On-Premises” from the first dropdown and enter the metadata URL for “On-Premises Authority”.
- e.g. of a metadata URL:[https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml]
+ e.g. of a metadata URL:[u]https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml[/u]
  
 
  ![Add metadata url](https://github.com/Merilent/Authorization/blob/master/docs/image045.png)
