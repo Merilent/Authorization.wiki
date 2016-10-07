@@ -28,6 +28,7 @@ In the first part we will create a simple MVC application and add authentication
  ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image044.png)
 
 * Select “On-Premises” from the first dropdown and enter the metadata URL for “On-Premises Authority”.
+
   e.g. of a metadata URL:https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
  
 
@@ -37,16 +38,16 @@ In the first part we will create a simple MVC application and add authentication
  
  ![SSL](https://github.com/Merilent/Authorization/blob/master/docs/image046.png)
 
- **Adding Authorization Framework**
+**Adding Authorization Framework**
 
-To add Authorization Framework to the newly created project, add the following libraries:
+ To add Authorization Framework to the newly created project, add the following libraries:
 
 1. Merilent.Authorization.dll
 2. Entity Framework
 3. Merilent.Logger.dll
 4. System.IdentityModel.Tokens.Jwt.dll
 
- **Configuring Authorization Framework Application**
+**Configuring Authorization Framework Application**
 
 Authorization Framework needs some information about ADFS and the application, this can be simply supplied using web.config
  
@@ -136,11 +137,9 @@ HttpContext.Current.User = Thread.CurrentPrincipal;
                 
 } 
 
-
 ```
 
- 
- **Role Authorization:**
+**Role Authorization:**
 
 Now that we have added authentication and some claims, we can start adding simple authorization rules.
 
@@ -167,6 +166,7 @@ public class TestController : ApiController
    }
  }
 ```
+
 Follow the above steps to include authentication and authorization in your application having API and web as a single application.
 
  **Part 2 Making API calls from the application:**
@@ -209,7 +209,7 @@ To add the Authorization Framework to the newly created project, add the followi
 3.	Merilent.Logger.dll
 4.	System.IdentityModel.Tokens.Jwt.dll
 
-* Create a API service: 
+ **Create a API service:** 
 
   In Visual Studio 2015, create a standard MVC API and select “No Authentication”.
 
@@ -218,9 +218,9 @@ To add the Authorization Framework to the newly created project, add the followi
    ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image053.png)
 
 
-* **API service:**
+**API service:**
 
-  In your API Controller, you can use the Authorize attribute of the Authorization Framework as [AuthorizeUser(Roles="Admin")]
+In your API Controller, you can use the Authorize attribute of the Authorization Framework as [AuthorizeUser(Roles="Admin")]
 
 ```c#
 using Merilent.Authorization;
@@ -244,7 +244,7 @@ using System.Web.Http;
      }
 ```
 
-* **Configuring Authorization Framework Application**
+**Configuring Authorization Framework Application**
 
 Authorization Framework needs some information about ADFS and the Application, this can be supplied simply using web.config of Application.
 
@@ -275,7 +275,7 @@ On the Client side,
 ```
 APIName configuration on the Client side is used to get a Secret key configured in the Database due to which the generated token can only be used by the API configured on the client end. This makes sure that other APIs cannot use the generated token.
  
-* **Adding Global configuration:**
+**Adding Global configuration:**
 
 Add global Message Handlers for Validation of JWT token on the API.
  
@@ -296,7 +296,7 @@ using System.Configuration;
     }
 ```
 
-* **Make API Call:  Now call the API service from the Client API**
+**Make API Call:  Now call the API service from the Client API**
  ```c#
 using Merilent.Authorization;
 using System;
@@ -342,15 +342,15 @@ To add Authorization Framework to the newly created project, add the following l
     	3. Merilent.Logger.dll
     	4. System.IdentityModel.Tokens.Jwt.dll
 
-* **Create a WCF service:**
+**Create a WCF service:**
 
    In Visual Studio 2015, create a standard WCF service application.
 
  ![Create WCF service](https://github.com/Merilent/Authorization/blob/master/docs/image069.png)
  
-* **WCF service:**
+**WCF service:**
 
-* **Configuring Authorization Framework Application**
+**Configuring Authorization Framework Application**
 
 Authorization Framework needs some information about ADFS and the Application, this can be simply supplied using web.config of the WCF service and WCF client.
 
@@ -429,7 +429,7 @@ public class Service : IService
 }
 ```
 
-* **Making WCF service Call from WCF client:**
+**Making WCF service Call from WCF client:**
 
 ```c#
 
