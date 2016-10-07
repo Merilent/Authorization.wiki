@@ -456,19 +456,19 @@ Now let’s go through the Application roles configuration.
 
 **Table tblApplication:**
 
- In this, configure the application and the service using Authorization framework.
+ In this, configure the application and the service.
   
  ![Create Applicaitontable](https://github.com/Merilent/Authorization/blob/master/docs/image063.png)
  
 **Table tblGroup:**
 
- In this, configure the AD group for assigning Roles.
+ In this, configure the AD group.
 
    ![Create Grouptable](https://github.com/Merilent/Authorization/blob/master/docs/image064.png) 
 
 **Table tblUser:**
 
-  In this, configure the AD user for assigning Roles.
+  In this, configure the AD user.
   
    ![Create Usertable](https://github.com/Merilent/Authorization/blob/master/docs/image065.png)
  
@@ -480,7 +480,7 @@ Now let’s go through the Application roles configuration.
 
 **Table tblPermission:**
 
-  In this, configure all the Roles for user or user Group of the corresponding Application.
+  In this, configure all the Roles for user or group of the corresponding Application.
   
   ![Create Permissiontable](https://github.com/Merilent/Authorization/blob/master/docs/image067.png)
 
