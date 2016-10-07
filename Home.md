@@ -21,8 +21,9 @@ It has been split into 2 parts:
 In the first part we will create a simple MVC application and add authentication via ADFS to it. Later, we will have a closer look on authorization and integration of the Authorization Framework.
 
  **Create a web application**
-In Visual Studio 2015, create a standard MVC application and set it's authentication to 
-“Work and School Accounts”.
+
+ In Visual Studio 2015, create a standard MVC application and set it's authentication to 
+ “Work and School Accounts”.
 
  ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image044.png)
 
