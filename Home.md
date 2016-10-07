@@ -20,14 +20,14 @@ It has been split into 2 parts:
 
 In the first part we will create a simple MVC application and add authentication via ADFS to it. Later, we will have a closer look on authorization and integration of the Authorization Framework.
 
-* Create a web application
+ **Create a web application**
 In Visual Studio 2015, create a standard MVC application and set it's authentication to 
 “Work and School Accounts”.
 
  ![Create MVC App](https://github.com/Merilent/Authorization/blob/master/docs/image044.png)
 
 * Select “On-Premises” from the first dropdown and enter the metadata URL for “On-Premises Authority”.
- e.g. of a metadata URL:[u]https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml[/u]
+  e.g. of a metadata URL:https://ADFSServer/FederationMetadata/2007-06/FederationMetadata.xml
  
 
  ![Add metadata url](https://github.com/Merilent/Authorization/blob/master/docs/image045.png)
@@ -36,7 +36,7 @@ In Visual Studio 2015, create a standard MVC application and set it's authentica
  
  ![SSL](https://github.com/Merilent/Authorization/blob/master/docs/image046.png)
 
-* **Adding Authorization Framework**
+ **Adding Authorization Framework**
 
 To add Authorization Framework to the newly created project, add the following libraries:
 
@@ -45,7 +45,7 @@ To add Authorization Framework to the newly created project, add the following l
 3. Merilent.Logger.dll
 4. System.IdentityModel.Tokens.Jwt.dll
 
-* **Configuring Authorization Framework Application**
+ **Configuring Authorization Framework Application**
 
 Authorization Framework needs some information about ADFS and the application, this can be simply supplied using web.config
  
@@ -139,7 +139,7 @@ HttpContext.Current.User = Thread.CurrentPrincipal;
 ```
 
  
-* **Role Authorization:**
+ **Role Authorization:**
 
 Now that we have added authentication and some claims, we can start adding simple authorization rules.
 
@@ -168,13 +168,13 @@ public class TestController : ApiController
 ```
 Follow the above steps to include authentication and authorization in your application having API and web as a single application.
 
-* **Part 2 Making API calls from the application:**
+ **Part 2 Making API calls from the application:**
 
 In the second part, we’ll see how you can call a protected API from the angular or ajax call application.
 
 As Web app uses angular or ajax to call API, and since both API and Web app are in same project, JWT token created for authenticated user exist in the session.
 
-* **Calling the API**
+ **Calling the API**
 
 Now that we have a JWT token, we can include call to the API,
 
